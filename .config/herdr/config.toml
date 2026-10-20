@@ -41,6 +41,9 @@ detach = "prefix+d"
 # tmux: prefix , (rename window)
 rename_tab = "prefix+comma"
 
+# Switch workspaces directly: prefix, then shift+1..9.
+switch_workspace = "prefix+shift+1..9"
+
 [ui]
 mouse_capture = true
 copy_on_select = true

@@ -46,6 +46,9 @@ mouse_capture = true
 copy_on_select = true
 agent_panel_sort = "spaces"
 
+# Collapsed sidebar uses zero width instead of the compact status rail.
+sidebar_collapsed_mode = "hidden"
+
 # Create tabs immediately with generated names instead of asking for a name.
 prompt_new_tab_name = false
 

@@ -9,6 +9,7 @@
 !statusline-command.sh
 !hooks
 !hooks/mdview-queue.sh
+!hooks/herdr-agent-state.sh
 !skills
 !skills/writing-for-me
 !skills/writing-for-me/**

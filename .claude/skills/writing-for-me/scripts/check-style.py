@@ -4,8 +4,8 @@
 Usage: check-style.py <file.md> [<file.md> ...]
 
 Reports only what a machine can judge reliably: em-dashes, sentence length,
-paragraph length, contractions, compound tenses, and a "Actually" sentence
-start. Everything else in the rules needs a human read.
+paragraph length, contractions, compound tenses, a "Actually" sentence
+start, and banned phrases including the "carry" metaphor. Everything else in the rules needs a human read.
 
 Fenced code blocks, indented code, tables, headings and link targets are
 excluded, because they legitimately contain long lines and stray punctuation.
@@ -141,6 +141,8 @@ def check(path):
         (r"\bnot decoration\b", "banned phrase (say what breaks)", re.I),
         (r"\bnot a formality\b", "banned phrase (say what breaks)", re.I),
         (r"\brather than defensive\b", "banned phrase (say what breaks)", re.I),
+        # "Carry" as a metaphor for holding or conveying. Use the plain verb.
+        (r"\bcarr(?:y|ies|ied|ying)\b", '"carry" (use includes, contains, returns, states)', re.I),
     ):
         for m in re.finditer(pat, body, flags=flags):
             # Prefer the capture group when the pattern needs leading context.

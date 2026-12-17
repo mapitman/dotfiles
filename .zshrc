@@ -135,6 +135,13 @@ alias wgdown='sudo wg-quick down wg0'
 alias motd='run-parts /etc/update-motd.d/'
 alias topten="history | awk '{print \$2}' | sort | uniq -c | sort -rn | head -n 10"
 
+# OpenSCAD flatpak (only when installed, system or user)
+if command -v flatpak >/dev/null 2>&1 && \
+   [[ -e /var/lib/flatpak/exports/bin/org.openscad.OpenSCAD || -e ~/.local/share/flatpak/exports/bin/org.openscad.OpenSCAD ]]
+then
+    alias openscad='flatpak run org.openscad.OpenSCAD'
+fi
+
 # Desktop notification on completion of a long-running command: `sleep 10; alert`
 alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
 
